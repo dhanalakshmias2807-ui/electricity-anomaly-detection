@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abnormal Electricity Patterns - A3 Poster</title>
+<style>
+  @page { size: 297mm 420mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 297mm; height: 420mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1d2433; background: #eef2f8;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .poster { width: 297mm; height: 420mm; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* ---------- header ---------- */
+  header { position: relative; color: #fff; padding: 8mm 14mm 7mm;
+           background: linear-gradient(120deg, #0b2b5c 0%, #0e3d7e 55%, #1b64be 100%); overflow: hidden; }
+  header .tag { display: inline-block; background: #f2a600; color: #1d2433; font-weight: 700; font-size: 10pt;
+                letter-spacing: 1.5px; padding: 1.2mm 4mm; border-radius: 10mm; margin-bottom: 3mm; }
+  header h1 { font-size: 33pt; line-height: 1.05; font-weight: 800; letter-spacing: -.3px; max-width: 215mm; }
+  header h1 span { color: #ffd166; }
+  header p { font-size: 13.5pt; margin-top: 3.5mm; color: #cce3fd; max-width: 215mm; }
+  header svg.bolt { position: absolute; right: 12mm; top: 50%; transform: translateY(-50%); width: 50mm; height: 50mm; opacity: .95; }
+  header .wave { position: absolute; left: 0; right: 0; bottom: 0; height: 9mm; opacity: .25; }
+
+  /* ---------- KPI strip ---------- */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; padding: 6mm 10mm 0; }
+  .kpi { background: #fff; border-radius: 4mm; padding: 3mm 4mm; display: flex; align-items: center; gap: 4mm;
+         box-shadow: 0 .6mm 2mm rgba(14,61,126,.10); }
+  .kpi .ic { width: 13mm; height: 13mm; border-radius: 50%; display: grid; place-items: center; font-size: 17pt; flex: none; }
+  .kpi b { display: block; font-size: 21pt; line-height: 1; color: #0e3d7e; }
+  .kpi span { font-size: 9.5pt; color: #5b6475; }
+
+  /* ---------- columns ---------- */
+  .cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; padding: 5mm 10mm 6mm; min-height: 0; }
+  .col { display: flex; flex-direction: column; gap: 5mm; min-height: 0; }
+  .card { overflow: hidden; background: #fff; border-radius: 4mm; padding: 4mm 5mm; box-shadow: 0 .6mm 2mm rgba(14,61,126,.10); }
+  .grow { flex: 1; }
+  .h { display: flex; align-items: center; gap: 2.5mm; margin-bottom: 3mm; }
+  .h .n { width: 8mm; height: 8mm; border-radius: 50%; background: var(--c, #257de0); color: #fff; font-weight: 700;
+          font-size: 11pt; display: grid; place-items: center; flex: none; }
+  .h h2 { font-size: 14.5pt; color: #0e3d7e; line-height: 1.15; }
+  .card p, .card li { font-size: 10.5pt; line-height: 1.45; color: #333b4a; }
+  .card ul { padding-left: 5mm; }
+  .card li { margin: 1.2mm 0; }
+  img { width: 100%; display: block; }
+  .note { border-left: 1.4mm solid var(--c, #257de0); background: #f6f8fc; border-radius: 0 2.5mm 2.5mm 0;
+          padding: 2.5mm 3.5mm; margin-top: 2.5mm; font-size: 10.3pt; line-height: 1.45; color: #333b4a; }
+  .cap { font-size: 9pt !important; color: #6b7385 !important; margin-top: 2mm; }
+
+  .causes { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; margin-top: 3mm; }
+  .cause { background: #f6f8fc; border-radius: 2.5mm; padding: 2.5mm; display: flex; gap: 2.5mm; align-items: center; font-size: 9.8pt; line-height: 1.25; }
+  .cause i { font-style: normal; font-size: 15pt; }
+
+  .obj { list-style: none; padding: 0 !important; counter-reset: o; }
+  .obj li { counter-increment: o; display: flex; gap: 3mm; align-items: center; margin: 1.8mm 0; }
+  .obj li::before { content: counter(o); width: 6.5mm; height: 6.5mm; border-radius: 1.5mm; background: #eaf2fe; color: #1b64be;
+                    font-weight: 700; font-size: 10pt; display: grid; place-items: center; flex: none; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.8pt; }
+  th, td { padding: 1.5mm 2mm; text-align: left; border-bottom: .3mm solid #e8ecf3; }
+  th { background: #eaf2fe; color: #0e3d7e; }
+  .src { display: flex; gap: 2.5mm; align-items: center; background: #fff8e6; border-radius: 2.5mm; padding: 2.5mm 3mm; margin-bottom: 3mm; font-size: 9.8pt; line-height: 1.35; }
+  .src i { font-style: normal; font-size: 16pt; }
+
+  .pipe { position: relative; padding-left: 2mm; }
+  .pipe::before { content: ""; position: absolute; left: 6mm; top: 4mm; bottom: 4mm; width: .8mm; background: #cfe0f8; }
+  .ps { position: relative; display: flex; gap: 3.5mm; align-items: center; margin: 1.9mm 0; }
+  .ps .dot { width: 8.5mm; height: 8.5mm; border-radius: 50%; background: #257de0; color: #fff; display: grid; place-items: center;
+             font-weight: 700; font-size: 10pt; flex: none; z-index: 1; border: .8mm solid #fff; }
+  .ps div { font-size: 10.2pt; line-height: 1.3; }
+  .ps b { color: #0e3d7e; }
+
+  pre { background: #10192b; color: #e6edf7; font-family: Consolas, monospace; font-size: 7.6pt;
+        border-radius: 3mm; padding: 3.5mm; line-height: 1.45; white-space: pre-wrap; }
+  pre .c { color: #7d8aa3; } pre .k { color: #ff9e64; } pre .s { color: #9ece6a; }
+  .run { margin-top: 2.5mm; font-size: 9.5pt; color: #5b6475; display: flex; gap: 2mm; align-items: center; }
+  .run b { color: #00a888; }
+
+  .iso { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 1mm; }
+  .iso div { border-radius: 2.5mm; padding: 3mm; font-size: 9.8pt; line-height: 1.35; }
+  .iso .a { background: #eaf2fe; } .iso .b { background: #fdecec; }
+  .iso strong { display: block; font-size: 11pt; margin-bottom: 1mm; }
+
+  .finds { display: grid; gap: 2.5mm; }
+  .find { display: flex; gap: 3mm; align-items: flex-start; font-size: 10.3pt; line-height: 1.4; }
+  .find i { font-style: normal; font-size: 14pt; line-height: 1.2; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.8mm; margin-top: 1mm; }
+  .tags span { background: #eaf2fe; color: #0e3d7e; border-radius: 10mm; padding: 1mm 3mm; font-size: 9.3pt; font-weight: 600; }
+
+  footer { background: #0b2b5c; color: #e6edf7; padding: 5.5mm 14mm; font-size: 12pt;
+           display: flex; justify-content: space-between; border-top: 1.5mm solid #f2a600; }
+  footer b { color: #ffd166; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header>
+    <div class="tag">DATA SCIENCE &middot; MACHINE LEARNING PROJECT</div>
+    <h1>Identifying <span>Abnormal Electricity</span> Patterns in Companies</h1>
+    <p>Finding unusual power use in a real steel company with Python and an Isolation Forest model</p>
+    <svg class="bolt" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+      <path d="M56 12 L26 56 H46 L40 88 L74 40 H53 Z" fill="#ffd166"/>
+    </svg>
+    <svg class="wave" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+      <polyline fill="none" stroke="#fff" stroke-width="3" points="0,30 80,30 100,10 120,34 140,30 300,30 320,4 340,36 360,30 520,30 540,12 560,34 580,30 760,30 780,2 800,38 820,30 1000,30"/>
+    </svg>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="ic" style="background:#eaf2fe">&#128202;</div><div><b>35,040</b><span>readings, every 15 min</span></div></div>
+    <div class="kpi"><div class="ic" style="background:#fff4d6">&#9889;</div><div><b>960 MWh</b><span>energy used in 2018</span></div></div>
+    <div class="kpi"><div class="ic" style="background:#fdecec">&#128197;</div><div><b>26</b><span>abnormal days found</span></div></div>
+    <div class="kpi"><div class="ic" style="background:#fdecec">&#128680;</div><div><b>351</b><span>abnormal readings by ML</span></div></div>
+  </div>
+
+  <div class="cols">
+    <!-- ===== Column 1 ===== -->
+    <div class="col">
+      <div class="card">
+        <div class="h"><div class="n">1</div><h2>Introduction</h2></div>
+        <p>Electricity is one of the biggest costs for a company. <b>Abnormal usage</b> wastes money and can be an early warning of a problem.</p>
+        <div class="causes">
+          <div class="cause"><i>&#127769;</i>Machines left on at night</div>
+          <div class="cause"><i>&#128200;</i>Sudden power spikes</div>
+          <div class="cause"><i>&#128295;</i>Equipment faults</div>
+          <div class="cause"><i>&#128184;</i>Wasted energy &amp; money</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="h"><div class="n">2</div><h2>Objectives</h2></div>
+        <ul class="obj">
+          <li><span>Learn the company's <b>normal</b> daily pattern</span></li>
+          <li><span>Find days with unusually <b>high or low</b> use</span></li>
+          <li><span>Detect abnormal readings with <b>ML</b></span></li>
+          <li><span>Explain what the patterns <b>mean</b></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="h"><div class="n">3</div><h2>The Dataset</h2></div>
+        <div class="src"><i>&#127981;</i><div><b>Steel Industry Energy Consumption</b><br>A steel company in South Korea, 1 Jan &ndash; 31 Dec 2018. Source: <b>UCI Repository</b>.</div></div>
+        <table>
+          <tr><th>Column</th><th>Meaning</th></tr>
+          <tr><td>Usage_kWh</td><td>Energy used</td></tr>
+          <tr><td>Reactive power</td><td>Wasted / extra power</td></tr>
+          <tr><td>Power factor</td><td>How efficiently power is used</td></tr>
+          <tr><td>CO&#8322;, Load type</td><td>Emissions, light/medium/max</td></tr>
+        </table>
+        <p class="cap">11 columns &middot; 35,040 rows &middot; no missing values</p>
+      </div>
+      <div class="card grow">
+        <div class="h"><div class="n">4</div><h2>Methodology</h2></div>
+        <div class="pipe">
+          <div class="ps"><span class="dot">1</span><div><b>Load</b> the CSV with Pandas</div></div>
+          <div class="ps"><span class="dot">2</span><div><b>Clean</b>: dates, hour, weekend</div></div>
+          <div class="ps"><span class="dot">3</span><div><b>Find the normal</b> pattern by time of day</div></div>
+          <div class="ps"><span class="dot">4</span><div><b>Daily check</b>: robust z-score &gt; 3</div></div>
+          <div class="ps"><span class="dot">5</span><div><b>ML</b>: Isolation Forest on 7 features</div></div>
+          <div class="ps"><span class="dot">6</span><div><b>Visualise</b> &amp; explain results</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Column 2 ===== -->
+    <div class="col">
+      <div class="card" style="--c:#f47230">
+        <div class="h"><div class="n">5</div><h2>The Normal Pattern</h2></div>
+        <img src="e2_profile.png" alt="Average electricity use by time of day, weekday vs weekend">
+        <div class="note">Weekdays: work from <b>8:30 am to 9 pm</b> with a <b>lunch break at 12&ndash;1 pm</b>. Weekends use far less.</div>
+      </div>
+      <div class="card" style="--c:#f47230">
+        <div class="h"><div class="n">6</div><h2>Abnormal Days in 2018</h2></div>
+        <img src="e1_daily.png" alt="Daily electricity use across 2018 with abnormal days in red">
+        <div class="note"><b>High</b> days: mostly <b>Jan&ndash;Feb</b> (winter). <b>Low</b> days: holidays such as New Year, Lunar New Year, Chuseok and Christmas.</div>
+      </div>
+      <div class="card grow" style="--c:#6a4ce2">
+        <div class="h"><div class="n">7</div><h2>AI-Written Python Code</h2></div>
+<pre><span class="c"># detect abnormal readings with Isolation Forest</span>
+<span class="k">import</span> pandas <span class="k">as</span> pd
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> IsolationForest
+
+df = pd.read_csv(<span class="s">"Steel_industry_data.csv"</span>)
+cols = [<span class="s">"kWh"</span>, <span class="s">"lag_kvarh"</span>, <span class="s">"lead_kvarh"</span>,
+        <span class="s">"lag_pf"</span>, <span class="s">"lead_pf"</span>, <span class="s">"hour"</span>, <span class="s">"weekend"</span>]
+model = IsolationForest(contamination=0.01,
+                        random_state=42)
+pred = model.fit_predict(df[cols])
+df[<span class="s">"anomaly"</span>] = pred == -1
+print(df[<span class="s">"anomaly"</span>].sum())  <span class="c"># 351</span></pre>
+        <div class="run">&#9989; <span>Written with AI, <b>run in Jupyter Notebook</b> (also works in Google Colab)</span></div>
+        <div class="iso" style="margin-top:3mm">
+          <div class="a"><strong>&#127795; Normal</strong>Needs <b>many splits</b> to isolate.</div>
+          <div class="b"><strong>&#9888;&#65039; Abnormal</strong>Isolated in <b>very few splits</b>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Column 3 ===== -->
+    <div class="col">
+      <div class="card" style="--c:#ec4647">
+        <div class="h"><div class="n" style="background:#ec4647">8</div><h2>ML Finds Abnormal Readings</h2></div>
+        <img src="e3_isoforest.png" alt="Electricity use by hour, abnormal readings in red">
+        <div class="note">Flagged: <b>high use at midnight&ndash;5 am</b>, power used <b>during lunch break</b>, and jumps at <b>start-up (8:30 am)</b>.</div>
+      </div>
+      <div class="card" style="--c:#ec4647">
+        <div class="h"><div class="n" style="background:#ec4647">9</div><h2>When Do They Happen?</h2></div>
+        <img src="e4_months.png" alt="Abnormal readings per month">
+        <div class="note"><b>January</b> has the most (66). About <b>half (178)</b> happen on <b>weekends</b>.</div>
+      </div>
+      <div class="card grow" style="--c:#00b894">
+        <div class="h"><div class="n" style="background:#00b894">10</div><h2>Conclusion</h2></div>
+        <div class="finds">
+          <div class="find"><i>&#9989;</i><div>The company has a clear <b>normal pattern</b>, so unusual use stands out.</div></div>
+          <div class="find"><i>&#128269;</i><div><b>Statistics</b> found 26 abnormal days; <b>ML</b> found 351 abnormal readings.</div></div>
+          <div class="find"><i>&#128161;</i><div>Checking <b>night, lunch-time and weekend</b> use can save energy, money and CO&#8322;.</div></div>
+          <div class="find"><i>&#128640;</i><div><b>Future:</b> real-time alerts when usage goes abnormal.</div></div>
+        </div>
+        <div class="h" style="margin-top:3.5mm"><h2 style="font-size:12.5pt">Tools Used</h2></div>
+        <div class="tags"><span>ChatGPT / Claude</span><span>UCI Repository</span><span>Python</span><span>Pandas</span><span>Matplotlib</span><span>scikit-learn</span><span>Jupyter</span></div>
+        <p class="cap" style="margin-top:3mm">Reference: Steel Industry Energy Consumption, UCI ML Repository, archive.ics.uci.edu/dataset/851</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span><b>Name:</b> Dhanalakshmi A S</span>
+    <span><b>USN:</b> 2082508451</span>
+    <span><b>Dept:</b> BTech AIML, 2nd Year</span>
+    <span><b>University:</b> S-VYASA, Bengaluru</span>
+  </footer>
+</div>
+</body>
+</html>
+
+
